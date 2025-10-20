@@ -1,0 +1,39 @@
+from selenium import webdriver
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.common.by import By
+import time
+
+# Step 1: Open Firefox browser
+driver = webdriver.Firefox()
+
+# Step 2: Open YouTube
+driver.get("https://www.youtube.com")
+
+# Wait for page to load
+time.sleep(3)
+
+# Step 3: Search for the channel "Kfoltyn"
+search_box = driver.find_element(By.NAME, "search_query")
+search_box.send_keys("Kfoltyn")
+search_box.send_keys(Keys.RETURN)
+
+# Wait for search results to appear
+time.sleep(4)
+
+# Step 4: Click on the first video that appears
+video = driver.find_element(By.XPATH, "(//a[@id='video-title'])[1]")
+video.click()
+
+# Wait for the video page to load
+time.sleep(6)
+
+# Step 5: Scroll down to the comment section
+driver.execute_script("window.scrollBy(0, 1200);")
+time.sleep(2)
+driver.execute_script("window.scrollBy(0, 1200);")
+time.sleep(2)
+
+print("✅ Now scrolls down to comment section.")
+print("👉 You can now manually comment:  'This video is pretty goooood 😎'")
+
+# Step 6: Keep
